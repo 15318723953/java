@@ -1,4 +1,5 @@
 import java.util.Scanner;
+import java.util.Random;
 
 public class demo1 {
     public static void main(String[] args) {
@@ -136,18 +137,82 @@ public class demo1 {
         // System.out.println("无限循环");
         // }
         // do{
-        //     System.out.println("无限循环");
+        // System.out.println("无限循环");
         // }while(true);
         // for (;;) {
-        //     System.out.println("无限循环");
+        // System.out.println("无限循环");
         // }
         // 跳转控住语句
-        for(int i = 1;i<=5;i++){
-            if(i === 3){
-                // 跳出本次循环;开始下次循环
-                continue;
+        // for(int i = 1;i<=5;i++){
+        // if(i === 3){
+        // // 跳出本次循环;开始下次循环
+        // continue;
+        // }
+        // System.out.println("小老虎再吃第" + i + "个包子");
+        // }
+        // 逢七过
+        // for (int i = 1; i <= 100; i++) {
+        // if (i % 7 == 0 || i / 10 == 7 || i % 10 == 7) {
+        // // 跳出循环;不执行下次循环
+        // System.out.println("过");
+        // continue;
+        // }
+        // System.out.println(i);
+        // }
+        // 平方根
+        // Scanner sc = new Scanner(System.in);
+        // System.out.println("请输入一个整数:");
+        // int a = sc.nextInt();
+        // System.out.println(a);
+        // int index = 1;
+        // while(index * index <= a){
+        // index++;
+        // }
+        // System.out.println(index - 1);
+        // 质数判断
+        // Scanner sc = new Scanner(System.in);
+        // System.out.println("请输入一个整数:");
+        // int a = sc.nextInt();
+        // int index = 2;
+        // int num = 0;
+        // while (index < a) {
+        // if (a % index == 0) {
+        // System.out.println(index);
+        // num++;
+        // break;
+        // }
+        // index++;
+        // }
+        // System.out.println(num);
+        // if (num == 0) {
+        // System.out.println("是质数");
+        // } else {
+        // System.out.println("不是质数");
+        // }
+        // 猜数字游戏
+        // 加保底三次猜不中直接提示猜中
+        int random = new Random().nextInt(100);
+        int index = 0;
+        while (true) {
+            index++;
+            System.out.println("请输入一个整数:");
+            int guess = new Scanner(System.in).nextInt();
+            if (index == 3) {
+                System.out.println("恭喜你猜对了");
+                break;
             }
-            System.out.println("小老虎再吃第" + i + "个包子");
+            if (guess == random) {
+                System.out.println("恭喜你猜对了");
+                break;
+            } else {
+
+                if (guess > random) {
+                    System.out.println("你猜的数字太大了");
+                } else {
+                    System.out.println("你猜的数字太小了");
+                }
+            }
         }
     }
+
 }
