@@ -8,6 +8,12 @@ public class 学生管理系统 {
         login();
     }
 
+    private static final String ADD_STUDENT = "1";
+    private static final String DELETE_STUDENT = "2";
+    private static final String QUERY_STUDENT = "3";
+    private static final String MODIFY_STUDENT = "4";
+    private static final String EXIT_SYSTEM = "5";
+
     public static void login() {
         while (true) {
             System.out.println("------欢迎来到学生管理系统-------");
@@ -20,7 +26,7 @@ public class 学生管理系统 {
             int choice = sc.nextInt();
             System.out.println("您选择的是：" + choice);
             switch (choice) {
-                case 1:
+                case ADD_STUDENT:
                     System.out.println("添加学生");
                     student s = setStudent();
                     boolean exists = false;
@@ -36,22 +42,22 @@ public class 学生管理系统 {
                         System.out.println("添加学生成功");
                     }
                     break;
-                case 2:
+                case DELETE_STUDENT:
                     System.out.println("删除学生");
                     deleteStudent();
                     break;
-                case 3:
+                case QUERY_STUDENT:
                     System.out.println("查询学生");
                     queryStudent();
                     break;
-                case 4:
+                case MODIFY_STUDENT:
                     System.out.println("修改学生信息");
                     modifyStudent();
                     break;
-                case 5:
+                case EXIT_SYSTEM:
                     System.out.println("退出系统");
                     list.clear();
-                    return;  // 退出方法
+                    return; // 退出方法
                 default:
                     System.out.println("输入错误");
                     break;
